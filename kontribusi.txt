@@ -1,0 +1,103 @@
+KONTRIBUSI DAN PEMBAGIAN TUGAS
+Final Project Pemrograman Berorientasi Objek
+
+Kelompok : 7
+Judul    : Hadir: Aplikasi Presensi Kelas dengan Kode QR Dinamis
+Dosen    : Dr. Afrizal Doewes, S.Kom., M.Sc.
+Prodi    : Informatika, Fakultas Teknologi Informasi dan Sains Data
+           Universitas Sebelas Maret, 2026
+
+Anggota kelompok:
+1. Ahmad Fahmi Haykal   L0125001
+2. Fauzan Akbar Navis   L0125041
+3. Panji Afan Ridhani   L0125089
+
+
+------------------------------------------------------------------
+1. AHMAD FAHMI HAYKAL (L0125001)
+   Koordinator kelompok, penanggung jawab program inti dan makalah
+------------------------------------------------------------------
+
+Program
+- Merancang arsitektur aplikasi dan membagi program ke delapan package.
+- Mengerjakan package model: Kelas, Mahasiswa, Pertemuan, Kehadiran,
+  StatusKehadiran.
+- Mengerjakan package presensi: SesiPresensi (aturan presensi dan
+  pencatatan yang aman untuk banyak HP sekaligus), PembuatKode (kode QR
+  yang berganti dengan tanda tangan HMAC-SHA256), TiketFormulir, dan
+  PenyaringAsal.
+- Mengerjakan package galat: PresensiDitolakException beserta delapan
+  turunannya.
+- Mengerjakan mode internet untuk WiFi kampus bersama Fauzan: class
+  Terowongan (Cloudflare Tunnel) dan pemeriksaan pemilik jaringan
+  (PemilikJaringan, PencariAsalLaptop).
+- Menyatukan semua bagian di JendelaUtama, memperbaiki bug, dan merapikan
+  kode sebelum dikumpulkan.
+
+Laporan
+- Menyusun makalah BAB I, II, III, dan V, menyatukan tulisan anggota
+  lain, serta mengatur format akhir makalah (PDF dan Word).
+- Menulis README dan mengelola repositori GitHub.
+
+Presentasi
+- Membawakan pembukaan (pitching) dan menjelaskan kode inti.
+
+
+------------------------------------------------------------------
+2. FAUZAN AKBAR NAVIS (L0125041)
+   Penanggung jawab slide presentasi, server, dan halaman HP
+------------------------------------------------------------------
+
+Presentasi
+- Menyusun slide presentasi: alur cerita, desain, diagram alur presensi,
+  dan potongan kode yang ditampilkan.
+- Menyusun naskah presentasi dan pembagian bagian bicara tiap anggota.
+- Menjelaskan kode server dan jaringan, serta membawakan bagian
+  challenge, opportunity, dan penutup.
+
+Program
+- Mengerjakan package server: ServerPresensi, PenanganDasar,
+  PenanganHalaman, PenanganCatat, dan PenanganAset.
+- Membuat halaman presensi di HP (formulir.html, pesan.html, gaya.css,
+  skrip.js), termasuk bunyi dan getar saat presensi berhasil atau
+  ditolak.
+- Mengerjakan package teks: Nim, Json, Templat, FormatWaktu.
+- Ikut mengerjakan mode internet bersama Ahmad, terutama pengujian
+  pembatasan jaringan dengan WiFi kampus dan data seluler.
+
+Laporan
+- Menulis BAB IV (Challenge dan Opportunity) dan tabel teknologi di
+  makalah.
+
+
+------------------------------------------------------------------
+3. PANJI AFAN RIDHANI (L0125089)
+   Penanggung jawab tampilan, penyimpanan data, dan pengujian
+------------------------------------------------------------------
+
+Program
+- Mengerjakan package ui: jendela utama, tab Presensi, Mahasiswa, dan
+  Rekap, layar proyektor, dialog, dan grafik riwayat pertemuan.
+- Mengerjakan package penyimpanan: penyimpanan otomatis, impor CSV dan
+  tempel daftar dari Excel, ekspor rekap ke Excel, dan pengaturan.
+- Mengerjakan package suara: PemutarBunyi.
+
+Pengujian dan rilis
+- Menjalankan pengujian aturan presensi, server, penyimpanan, dan alur
+  tampilan, lalu mencatat bug untuk diperbaiki.
+- Mengambil tangkapan layar aplikasi untuk makalah dan slide.
+- Membangun berkas aplikasi Aplikasi_07_Hadir.jar.
+
+Presentasi
+- Menjadi operator demo dan menjelaskan kode tampilan serta penyimpanan.
+
+
+------------------------------------------------------------------
+DIKERJAKAN BERSAMA
+------------------------------------------------------------------
+- Diskusi pemilihan tema dan rancangan fitur.
+- Uji coba presensi di kampus dengan WiFi SSO UNS dan dengan data
+  seluler.
+- Gladi presentasi dan latihan tanya jawab.
+- Pemeriksaan akhir makalah, slide, dan berkas aplikasi sebelum
+  dikumpulkan.

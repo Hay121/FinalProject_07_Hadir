@@ -1,0 +1,131 @@
+@font-face { font-family: "Atkinson"; src: url("/aset/huruf.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("/aset/huruf-tebal.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --latar: #F3F5F8;
+  --permukaan: #FFFFFF;
+  --tinta: #172033;
+  --redup: #5D6678;
+  --garis: #D6DCE5;
+  --biru: #2350D8;
+  --biru-tekan: #1A3EAD;
+  --hijau: #13854E;
+  --merah: #C8372A;
+  --oranye: #B9650C;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Atkinson", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--tinta);
+  background: var(--latar);
+  -webkit-text-size-adjust: 100%;
+}
+
+.halaman {
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.kepala { margin-bottom: 24px; }
+.kepala h1 { margin: 0 0 6px; font-size: 27px; line-height: 1.15; }
+.kepala p { margin: 0; color: var(--redup); }
+.kepala .topik:empty { display: none; }
+
+form {
+  padding: 22px 20px 18px;
+  background: var(--permukaan);
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+}
+label { display: block; margin-bottom: 8px; font-weight: 700; }
+input {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 26px;
+  letter-spacing: 0.03em;
+  color: var(--tinta);
+  background: var(--permukaan);
+  border: 2px solid var(--garis);
+  border-radius: 12px;
+  outline: none;
+}
+input:focus { border-color: var(--biru); box-shadow: 0 0 0 4px rgba(35, 80, 216, 0.16); }
+.bantuan { margin: 10px 0 18px; font-size: 15px; color: var(--redup); }
+
+button {
+  width: 100%;
+  padding: 17px 16px;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--biru);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:active { background: var(--biru-tekan); }
+button:disabled { opacity: 0.6; cursor: progress; }
+button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+.sisa { margin: 14px 0 0; text-align: center; font-size: 15px; color: var(--redup); font-variant-numeric: tabular-nums; }
+.kaki { margin: auto 0 0; padding-top: 28px; font-size: 14px; color: var(--redup); }
+
+/* layar hasil menutupi seluruh layar dengan satu warna, supaya terbaca sekilas */
+.hasil {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 28px calc(40px + env(safe-area-inset-bottom));
+  color: #FFFFFF;
+  outline: none;
+}
+.hasil.tampil { display: flex; }
+.hasil.berhasil { background: var(--hijau); }
+.hasil.ditolak { background: var(--merah); }
+.hasil h2 { margin: 26px 0 8px; font-size: 31px; line-height: 1.1; }
+.hasil p { margin: 4px 0; max-width: 34ch; }
+.hasil .nama { font-size: 25px; font-weight: 700; }
+.hasil .rincian { opacity: 0.92; }
+.hasil .kecil { margin-top: 18px; font-size: 15px; opacity: 0.8; }
+.hasil button { margin-top: 30px; color: var(--merah); background: #FFFFFF; }
+.hasil button:active { background: #F6E3E0; }
+.hasil button:focus-visible { outline-color: #FFFFFF; }
+
+.status { display: inline-block; margin-left: 6px; padding: 3px 11px; font-weight: 700; border-radius: 999px; background: rgba(255, 255, 255, 0.2); }
+.status.terlambat { color: #7A3F04; background: #FFE8C7; }
+
+.lencana { width: 96px; height: 96px; fill: none; stroke: #FFFFFF; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.lingkar { stroke-dasharray: 264; stroke-dashoffset: 264; }
+.coret { stroke-dasharray: 70; stroke-dashoffset: 70; }
+.tampil .lingkar { animation: gores 0.42s ease-out forwards; }
+.tampil .coret { animation: gores 0.3s 0.36s ease-out forwards; }
+@keyframes gores { to { stroke-dashoffset: 0; } }
+
+/* halaman pesan: kode kedaluwarsa, presensi belum dibuka, alamat salah */
+.pesan { justify-content: center; }
+.pesan h1 { margin: 22px 0 10px; font-size: 27px; line-height: 1.15; }
+.pesan p { margin: 0; color: var(--redup); max-width: 34ch; }
+.tanda { width: 64px; height: 64px; fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.tanda.jam { stroke: var(--oranye); }
+.tanda.silang { stroke: var(--merah); }
+.ikon-jam .silang, .ikon-silang .jam { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lingkar, .coret { stroke-dashoffset: 0; }
+  .tampil .lingkar, .tampil .coret { animation: none; }
+}

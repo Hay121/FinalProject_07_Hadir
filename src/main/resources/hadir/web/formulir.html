@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F5F8">
+<title>Presensi {{kelas}}</title>
+<link rel="stylesheet" href="/aset/gaya.css">
+</head>
+<body>
+<main class="halaman">
+  <header class="kepala">
+    <h1>{{kelas}}</h1>
+    <p>{{pertemuan}}</p>
+    <p class="topik">{{topik}}</p>
+  </header>
+
+  <form id="formulir" data-tiket="{{tiket}}" data-detik="{{detik}}" autocomplete="off" novalidate>
+    <label for="nim">NIM</label>
+    <input id="nim" name="nim" inputmode="{{modeKetik}}" autocapitalize="characters" spellcheck="false"
+           enterkeyhint="send" maxlength="32" required aria-describedby="bantuan">
+    <p id="bantuan" class="bantuan">NIM kamu tersimpan di HP ini untuk pertemuan berikutnya.</p>
+    <button id="kirim" type="submit">Catat kehadiran</button>
+    <p id="sisa" class="sisa" aria-live="off">&nbsp;</p>
+  </form>
+
+  <p class="kaki">{{kaki}}</p>
+</main>
+
+<section id="layarBerhasil" class="hasil berhasil" role="status" aria-live="assertive" tabindex="-1">
+  <svg class="lencana" viewBox="0 0 96 96" aria-hidden="true">
+    <circle class="lingkar" cx="48" cy="48" r="42"/>
+    <path class="coret" d="M29 49.5 L42.5 62.5 L67 36"/>
+  </svg>
+  <h2>Kehadiran tercatat</h2>
+  <p class="nama" id="hasilNama"></p>
+  <p class="rincian" id="hasilNim"></p>
+  <p class="rincian"><span id="hasilJam"></span> <span id="hasilStatus" class="status"></span></p>
+  <p class="rincian kecil" id="hasilKelas"></p>
+</section>
+
+<section id="layarDitolak" class="hasil ditolak" role="alert" tabindex="-1">
+  <svg class="lencana" viewBox="0 0 96 96" aria-hidden="true">
+    <circle class="lingkar" cx="48" cy="48" r="42"/>
+    <path class="coret" d="M34 34 L62 62 M62 34 L34 62"/>
+  </svg>
+  <h2 id="tolakJudul"></h2>
+  <p class="rincian" id="tolakPesan"></p>
+  <button id="ulang" type="button">Coba lagi</button>
+</section>
+
+<script src="/aset/skrip.js"></script>
+</body>
+</html>
